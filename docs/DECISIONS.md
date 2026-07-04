@@ -38,3 +38,10 @@
 - **DVC para versionado de datos.** Porqué: los datos versionados son parte de la auditoría, no solo el código.
 - **ruff + black + mypy con pre-commit hooks.** Porqué: estándar de calidad de código no negociable, exigido por SYSTEM_PROMPT.md.
 - **Estructura de repo objetivo fijada de antemano (`src/oncoscreen/{data,eda,preprocessing,models,training,evaluation,serving}`, `configs/`, `data/{raw,interim,processed}`, `reports/`).** Porqué: define de una vez el esquema que separa ingesta/preprocesamiento/modelado/serving, alineado con las fases 0.1–0.8 del plan.
+
+## Decisiones de scaffolding (Fase 0.1, 2026-07-04)
+
+- **`hatchling` como build backend de `pyproject.toml`, layout `src/`.** Porqué: estándar simple y sin configuración extra para un paquete instalable en modo editable; el layout `src/` evita imports accidentales del código sin instalar.
+- **`dcm2niix` no se declara como dependencia pip.** Porqué: es un binario compilado (C++), no un paquete Python estándar; se documenta en README como dependencia de sistema (conda-forge/apt) para cuando se necesite conversión DICOM→NIfTI fuera de pydicom/SimpleITK/nibabel.
+- **`make setup` completo (con torch/monai/etc.) diferido; solo se instaló un venv mínimo con dev tools + dvc para verificar Fase 0.1.** Porqué: la máquina de desarrollo tenía ~6GB de disco libre al momento del scaffolding; instalar el stack ML completo (torch, monai, SimpleITK, lungmask, pylidc...) es riesgoso sin más espacio. Ver docs/STATE.md para el bloqueador pendiente.
+- **`data/`, `mlruns/`, `.venv/`, `outputs/` y caches (`__pycache__`, `.mypy_cache`, `.ruff_cache`, `.pytest_cache`) van en `.gitignore`; solo se versionan `.gitkeep` en los directorios de datos vacíos.** Porqué: los datos se gestionan vía DVC, no git; los experimentos/tracking y entornos virtuales son artefactos locales reproducibles, no fuente de verdad.

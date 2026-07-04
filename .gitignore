@@ -1,1 +1,24 @@
 .obsidian/
+
+# Python / entorno
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Experimentos / tracking
+mlruns/
+outputs/
+
+# Datos (gestionados por DVC; ver PROJECT_PLAN.md §4)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
