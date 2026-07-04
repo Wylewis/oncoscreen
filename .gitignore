@@ -1,5 +1,8 @@
 .obsidian/
 
+# Secretos — nunca commitear
+token.txt
+
 # Python / entorno
 .venv/
 __pycache__/
